@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benson Cocktail｜手工調酒預購</title>
+<meta name="description" content="西西里之吻、朱顏茶語、梨與煙，每杯 NT$480。台中面交或 7-11 店到店。">
+<meta property="og:title" content="Benson Cocktail｜手工調酒預購">
+<meta property="og:description" content="西西里之吻、朱顏茶語、梨與煙，每杯 NT$480。台中面交或 7-11 店到店。">
+<meta name="theme-color" content="#F3ECE0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍸</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F3ECE0;
+    --bg-deep: #EAE0CF;
+    --card: #FBF8F2;
+    --line: #DED2BE;
+    --ink: #3F352C;
+    --ink-soft: #7A6B5B;
+    --accent: #9C7A52;
+    --accent-deep: #6E5538;
+    --danger: #B0503F;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Noto Sans TC', sans-serif;
+    line-height: 1.7;
+    padding-bottom: 110px;
+  }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 0 20px; }
+
+  /* ---- Hero ---- */
+  .hero {
+    text-align: center;
+    padding: 56px 20px 36px;
+    background:
+      radial-gradient(circle at 50% 0%, #FBF6EC 0%, transparent 70%),
+      var(--bg);
+  }
+  .hero .eyebrow {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    letter-spacing: .25em;
+    color: var(--accent);
+    font-size: 14px;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', 'Noto Serif TC', serif;
+    font-weight: 600;
+    font-size: 44px;
+    line-height: 1.1;
+    margin: 10px 0 6px;
+    letter-spacing: .02em;
+  }
+  .hero .sub {
+    font-family: 'Noto Serif TC', serif;
+    color: var(--ink-soft);
+    letter-spacing: .3em;
+    font-size: 14px;
+  }
+  .divider {
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    color: var(--accent); margin: 22px auto;
+  }
+  .divider::before, .divider::after {
+    content: ''; width: 56px; height: 1px; background: var(--line);
+  }
+  .intro {
+    font-family: 'Noto Serif TC', serif;
+    color: var(--ink-soft);
+    font-size: 15px;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+  .price-tag {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 6px 20px;
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    font-family: 'Noto Serif TC', serif;
+    color: var(--accent-deep);
+    font-size: 15px;
+    letter-spacing: .1em;
+  }
+
+  /* ---- Section ---- */
+  .section-title {
+    font-family: 'Noto Serif TC', serif;
+    font-weight: 600;
+    font-size: 19px;
+    letter-spacing: .15em;
+    margin: 40px 0 16px;
+    display: flex; align-items: baseline; gap: 10px;
+  }
+  .section-title small {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 500;
+    color: var(--accent);
+    letter-spacing: .1em;
+    font-size: 15px;
+  }
+
+  /* ---- Drink cards ---- */
+  .drink {
+    display: grid;
+    grid-template-columns: 92px 1fr;
+    gap: 16px;
+    align-items: center;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px 18px 18px 12px;
+    margin-bottom: 14px;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .drink.active {
+    border-color: var(--accent);
+    box-shadow: 0 6px 20px rgba(110, 85, 56, .12);
+  }
+  .drink svg { width: 92px; height: 112px; display: block; }
+  .drink h3 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 20px;
+    margin: 0 0 6px;
+    letter-spacing: .12em;
+  }
+  .notes { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .notes span {
+    font-size: 12px;
+    color: var(--ink-soft);
+    background: var(--bg);
+    border-radius: 999px;
+    padding: 2px 10px;
+  }
+  .drink-foot { display: flex; align-items: center; justify-content: space-between; }
+  .drink-price { font-family: 'Noto Serif TC', serif; color: var(--accent-deep); }
+
+  .stepper { display: flex; align-items: center; gap: 4px; }
+  .stepper button {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .stepper button:disabled { opacity: .35; cursor: default; }
+  .stepper .plus { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .stepper output {
+    min-width: 30px; text-align: center; font-weight: 700; font-size: 17px;
+  }
+
+  /* ---- Form ---- */
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px 20px;
+  }
+  label.field { display: block; margin-bottom: 18px; }
+  label.field:last-child { margin-bottom: 0; }
+  .field > span {
+    display: block; font-size: 14px; font-weight: 500; margin-bottom: 6px;
+  }
+  .field > span em { color: var(--danger); font-style: normal; margin-left: 2px; }
+  .field > span small { color: var(--ink-soft); font-weight: 400; margin-left: 6px; }
+  input[type=text], input[type=tel], textarea {
+    width: 100%;
+    font: inherit;
+    font-size: 16px;
+    color: var(--ink);
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 11px 14px;
+    outline: none;
+    transition: border-color .2s;
+  }
+  input:focus, textarea:focus { border-color: var(--accent); }
+  textarea { resize: vertical; min-height: 76px; }
+
+  .methods { display: grid; gap: 10px; }
+  .method {
+    display: flex; gap: 12px; align-items: flex-start;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px;
+    cursor: pointer;
+    transition: border-color .2s, background .2s;
+  }
+  .method input { accent-color: var(--accent); margin-top: 5px; }
+  .method b { display: block; font-weight: 500; }
+  .method small { color: var(--ink-soft); }
+  .method:has(input:checked) { border-color: var(--accent); background: #FDF9F2; }
+  .store-field { margin-top: 14px; display: none; }
+  .store-field.show { display: block; }
+
+  /* ---- Bank ---- */
+  .bank {
+    background: var(--bg-deep);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 18px;
+    font-size: 14px;
+  }
+  .bank-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .bank-no {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: .06em;
+  }
+  .copy-btn {
+    flex-shrink: 0;
+    border: 1px solid var(--accent);
+    background: transparent;
+    color: var(--accent-deep);
+    border-radius: 999px;
+    padding: 4px 14px;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .hint { font-size: 13px; color: var(--ink-soft); margin-top: 6px; }
+
+  /* ---- Info list ---- */
+  .info { list-style: none; padding: 0; margin: 0; font-size: 14px; color: var(--ink-soft); }
+  .info li { padding-left: 18px; position: relative; margin-bottom: 6px; }
+  .info li::before { content: '◆'; position: absolute; left: 0; color: var(--accent); font-size: 9px; top: 6px; }
+  .info a { color: var(--accent-deep); }
+
+  .age {
+    text-align: center; font-size: 12px; color: var(--ink-soft);
+    letter-spacing: .2em; margin: 36px 0 10px;
+  }
+
+  /* ---- Bottom bar ---- */
+  .bar {
+    position: fixed; left: 0; right: 0; bottom: 0;
+    background: rgba(251, 248, 242, .96);
+    backdrop-filter: blur(8px);
+    border-top: 1px solid var(--line);
+    padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
+    z-index: 10;
+  }
+  .bar-inner { max-width: 560px; margin: 0 auto; display: flex; align-items: center; gap: 16px; }
+  .bar-total { flex: 1; }
+  .bar-total small { display: block; color: var(--ink-soft); font-size: 12px; }
+  .bar-total b { font-family: 'Noto Serif TC', serif; font-size: 22px; color: var(--accent-deep); }
+  .submit {
+    border: none;
+    background: var(--accent-deep);
+    color: #FBF8F2;
+    font: inherit;
+    font-weight: 500;
+    letter-spacing: .2em;
+    padding: 13px 28px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .submit:disabled { opacity: .5; cursor: default; }
+
+  .error {
+    display: none;
+    background: #F6E3DD; color: var(--danger);
+    border-radius: 12px; padding: 12px 14px; font-size: 14px; margin-top: 16px;
+  }
+  .error.show { display: block; }
+
+  /* ---- Result / closed ---- */
+  .screen { display: none; text-align: center; padding: 20px 0 40px; }
+  .screen.show { display: block; }
+  .screen .big {
+    font-family: 'Noto Serif TC', serif; font-size: 24px; letter-spacing: .15em; margin: 12px 0;
+  }
+  .summary {
+    text-align: left;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin: 24px 0;
+    font-size: 15px;
+  }
+  .summary .row { display: flex; justify-content: space-between; padding: 6px 0; }
+  .summary .row + .row { border-top: 1px dashed var(--line); }
+  .summary .total b { color: var(--accent-deep); font-size: 18px; }
+  .ig-btn {
+    display: inline-block;
+    text-decoration: none;
+    border: 1px solid var(--accent-deep);
+    color: var(--accent-deep);
+    padding: 11px 26px;
+    border-radius: 999px;
+    letter-spacing: .1em;
+  }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="eyebrow">Handcrafted Cocktails</div>
+  <h1 id="brand"></h1>
+  <div class="sub" id="brandSub"></div>
+  <div class="divider">✦</div>
+  <p class="intro" id="intro"></p>
+  <div class="price-tag" id="priceTag"></div>
+</header>
+
+<main class="wrap">
+
+  <!-- 訂購表單 -->
+  <form id="orderForm" novalidate>
+    <h2 class="section-title">酒單 <small>Menu</small></h2>
+    <div id="menu"></div>
+
+    <h2 class="section-title">訂購資料 <small>Your Info</small></h2>
+    <div class="panel">
+      <label class="field">
+        <span>姓名<em>*</em></span>
+        <input type="text" name="name" autocomplete="name" maxlength="30">
+      </label>
+      <label class="field">
+        <span>手機號碼<em>*</em></span>
+        <input type="tel" name="phone" autocomplete="tel" inputmode="numeric" placeholder="09xxxxxxxx" maxlength="12">
+      </label>
+      <label class="field">
+        <span>IG 帳號<em>*</em><small>我們會私訊你確認訂單</small></span>
+        <input type="text" name="ig" placeholder="@your_ig" maxlength="40" autocapitalize="off">
+      </label>
+    </div>
+
+    <h2 class="section-title">取貨方式 <small>Pickup</small></h2>
+    <div class="panel">
+      <div class="methods" id="methods"></div>
+      <label class="field store-field" id="storeField">
+        <span>7-11 門市<em>*</em><small>門市名稱或店號</small></span>
+        <input type="text" name="store" placeholder="例：文心門市 / 123456" maxlength="40">
+      </label>
+    </div>
+
+    <h2 class="section-title">付款 <small>Payment</small></h2>
+    <div class="panel">
+      <div class="bank">
+        <div id="bankName"></div>
+        <div class="bank-row">
+          <div class="bank-no" id="bankNo"></div>
+          <button type="button" class="copy-btn" id="copyBtn">複製帳號</button>
+        </div>
+      </div>
+      <label class="field">
+        <span>匯款後五碼<em id="last5Star">*</em></span>
+        <input type="text" name="last5" inputmode="numeric" maxlength="5" placeholder="12345">
+        <div class="hint" id="last5Hint"></div>
+      </label>
+      <label class="field">
+        <span>備註<small>選填</small></span>
+        <textarea name="note" maxlength="300" placeholder="想約的面交時間、地點，或其他想說的話"></textarea>
+      </label>
+    </div>
+
+    <div class="error" id="error"></div>
+
+    <h2 class="section-title">注意事項 <small>Notes</small></h2>
+    <ul class="info" id="infoList"></ul>
+  </form>
+
+  <!-- 送出成功 -->
+  <section class="screen" id="doneScreen">
+    <div class="divider">✦</div>
+    <div class="big">訂購成功</div>
+    <p class="intro">感謝你的訂購！我們會盡快透過 IG 與你聯繫 🥂</p>
+    <div class="summary" id="summary"></div>
+    <a class="ig-btn" id="igBtn" target="_blank" rel="noopener"></a>
+  </section>
+
+  <!-- 已關閉 -->
+  <section class="screen" id="closedScreen">
+    <div class="big">預購已結束</div>
+    <p class="intro" id="closedMsg"></p>
+    <p style="margin-top:28px"><a class="ig-btn" id="igBtn2" target="_blank" rel="noopener"></a></p>
+  </section>
+
+  <p class="age" id="ageNotice"></p>
+</main>
+
+<div class="bar" id="bar">
+  <div class="bar-inner">
+    <div class="bar-total">
+      <small id="barCount">尚未選擇</small>
+      <b id="barTotal">NT$ 0</b>
+    </div>
+    <button type="submit" form="orderForm" class="submit" id="submitBtn" disabled>送出訂單</button>
+  </div>
+</div>
+
+<script>
+  /* ================= 設定區（要改什麼都改這裡） ================= */
+
+  // Apps Script 部署後的網址（https://script.google.com/macros/s/.../exec）
+  // 留空 = 預覽模式：可以操作，但訂單不會真的送出
+  var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw0MT413dHRrFqOtv_iyXlvbBijjyeCPZG8lFlZ5oGudZBW19FM97lRqY-7pPi21Cd4/exec';
+
+  var CONFIG = {
+    brandName: 'Benson Cocktail',
+    brandSubtitle: '手工瓶裝調酒 · 預購',
+    price: 480, // 每杯價格（要和 Code.gs 的 PRICE_PER_CUP 一致）
+    intro: '每一杯都是手工調製，\n把喜歡的味道裝進瓶子裡，帶回家慢慢喝。\n\n填好下方表單即完成預訂，我們會再透過 IG 與你確認細節 🥂',
+    closedMessage: '本次預購已結束，感謝大家的支持 🥂\n下次開放會在 IG 公告，歡迎追蹤！',
+    // id 要和 Code.gs 的 ITEMS 一致；colors 是插圖酒液的漸層顏色（上、下）
+    items: [
+      { id: 'sicily', name: '西西里之吻', notes: ['開心果', '蜜桃', '義式檸檬', '蘭姆酒'],   colors: ['#E9D9A8', '#B9C48A'] },
+      { id: 'rouge',  name: '朱顏茶語',   notes: ['烏龍茶', '洛神', '椰子', '伏特加'],       colors: ['#E7A79A', '#A8403F'] },
+      { id: 'pear',   name: '梨與煙',     notes: ['李子', '西洋梨', '蘋果', '煙燻威士忌'],   colors: ['#EDD7A2', '#B8823F'] }
+    ],
+    bank: { bankName: '中國信託', bankCode: '822', account: '037540360765' },
+    ig: 'benson_yoyogo',
+    pickupMethods: [
+      { id: 'meetup', name: '台中面交自取', desc: '地點與時間再透過 IG 私訊約定' },
+      { id: 'seven',  name: '7-11 店到店',  desc: '運費另計，確認後告知金額' }
+    ],
+    ageNotice: '禁止酒駕 ・ 未滿十八歲禁止飲酒'
+  };
+  /* ============================================================ */
+</script>
+<script>
+(function () {
+  var C = CONFIG;
+  var qty = {};
+  C.items.forEach(function (it) { qty[it.id] = 0; });
+
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $('orderForm');
+  var money = function (n) { return 'NT$ ' + n.toLocaleString(); };
+  var esc = function (s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  };
+
+  // ---- 靜態文字 ----
+  $('brand').textContent = C.brandName;
+  $('brandSub').textContent = C.brandSubtitle;
+  $('intro').innerHTML = esc(C.intro).replace(/\n/g, '<br>');
+  $('priceTag').textContent = '每杯 ' + money(C.price);
+  $('ageNotice').textContent = C.ageNotice;
+  $('bankName').textContent = C.bank.bankName + '（' + C.bank.bankCode + '）';
+  $('bankNo').textContent = C.bank.account;
+  $('closedMsg').innerHTML = esc(C.closedMessage).replace(/\n/g, '<br>');
+  var igUrl = 'https://www.instagram.com/' + encodeURIComponent(C.ig) + '/';
+  [$('igBtn'), $('igBtn2')].forEach(function (a) { a.href = igUrl; a.textContent = 'IG ＠' + C.ig; });
+
+  $('infoList').innerHTML = [
+    '每杯 ' + money(C.price) + '，送出後請依金額匯款。',
+    '台中面交：地點與時間會再透過 IG 私訊約定。',
+    '7-11 店到店：運費另計，確認運費後再一併匯款即可。',
+    '有任何問題請私訊 IG <a href="' + igUrl + '" target="_blank" rel="noopener">＠' + esc(C.ig) + '</a>'
+  ].map(function (t) { return '<li>' + t + '</li>'; }).join('');
+
+  function showClosed() {
+    form.classList.add('hidden');
+    $('bar').classList.add('hidden');
+    $('closedScreen').classList.add('show');
+    document.body.style.paddingBottom = '0';
+  }
+
+  // 背景查詢是否開放訂購（查不到就當作開放，送出時後端還會再擋一次）
+  if (APPS_SCRIPT_URL) {
+    fetch(APPS_SCRIPT_URL).then(function (r) { return r.json(); }).then(function (s) {
+      if (s && s.isOpen === false && !$('doneScreen').classList.contains('show')) showClosed();
+    }).catch(function () {});
+  }
+
+  // ---- 酒單 ----
+  function glassSvg(it, i) {
+    var gid = 'g' + i;
+    return '<svg viewBox="0 0 92 112" aria-hidden="true">' +
+      '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0" stop-color="' + it.colors[0] + '"/><stop offset="1" stop-color="' + it.colors[1] + '"/>' +
+      '</linearGradient></defs>' +
+      // 杯中酒液
+      '<path d="M22 30 L70 30 L64 74 Q63 82 55 82 L37 82 Q29 82 28 74 Z" fill="url(#' + gid + ')" opacity=".92"/>' +
+      // 杯身
+      '<path d="M18 20 L74 20 L66 76 Q64 88 52 88 L40 88 Q28 88 26 76 Z" fill="none" stroke="#9C7A52" stroke-width="1.6"/>' +
+      // 反光
+      '<path d="M27 34 L31 70" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".55"/>' +
+      // 杯腳
+      '<line x1="46" y1="88" x2="46" y2="102" stroke="#9C7A52" stroke-width="1.6"/>' +
+      '<line x1="34" y1="104" x2="58" y2="104" stroke="#9C7A52" stroke-width="1.6" stroke-linecap="round"/>' +
+      // 裝飾：檸檬片
+      '<circle cx="70" cy="22" r="9" fill="#F3E3B0" stroke="#C9A35C" stroke-width="1.2"/>' +
+      '<path d="M70 14 V30 M62 22 H78 M64.5 16.5 L75.5 27.5 M75.5 16.5 L64.5 27.5" stroke="#C9A35C" stroke-width=".8"/>' +
+      '</svg>';
+  }
+
+  $('menu').innerHTML = C.items.map(function (it, i) {
+    return '<div class="drink" data-id="' + esc(it.id) + '">' +
+      glassSvg(it, i) +
+      '<div>' +
+        '<h3>' + esc(it.name) + '</h3>' +
+        '<div class="notes">' + it.notes.map(function (n) { return '<span>' + esc(n) + '</span>'; }).join('') + '</div>' +
+        '<div class="drink-foot">' +
+          '<span class="drink-price">' + money(C.price) + '</span>' +
+          '<div class="stepper">' +
+            '<button type="button" class="minus" aria-label="減少">−</button>' +
+            '<output>0</output>' +
+            '<button type="button" class="plus" aria-label="增加">＋</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+
+  $('menu').addEventListener('click', function (e) {
+    var btn = e.target.closest('button');
+    if (!btn) return;
+    var card = btn.closest('.drink');
+    var id = card.dataset.id;
+    var delta = btn.classList.contains('plus') ? 1 : -1;
+    qty[id] = Math.max(0, Math.min(99, qty[id] + delta));
+    refresh();
+  });
+
+  // ---- 取貨方式 ----
+  $('methods').innerHTML = C.pickupMethods.map(function (m) {
+    return '<label class="method"><input type="radio" name="method" value="' + esc(m.id) + '">' +
+      '<span><b>' + esc(m.name) + '</b><small>' + esc(m.desc) + '</small></span></label>';
+  }).join('');
+  form.addEventListener('change', function (e) {
+    if (e.target.name === 'method') refresh();
+  });
+
+  // ---- 複製帳號 ----
+  $('copyBtn').addEventListener('click', function () {
+    var text = C.bank.account;
+    var done = function () { $('copyBtn').textContent = '已複製 ✓'; setTimeout(function () { $('copyBtn').textContent = '複製帳號'; }, 1800); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+    function fallback() {
+      var t = document.createElement('textarea');
+      t.value = text; document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); done(); } catch (err) {}
+      t.remove();
+    }
+  });
+
+  function totalCups() {
+    return Object.keys(qty).reduce(function (s, k) { return s + qty[k]; }, 0);
+  }
+  function currentMethod() {
+    var r = form.querySelector('input[name=method]:checked');
+    return r ? r.value : '';
+  }
+
+  function refresh() {
+    document.querySelectorAll('.drink').forEach(function (card) {
+      var n = qty[card.dataset.id];
+      card.querySelector('output').textContent = n;
+      card.querySelector('.minus').disabled = n === 0;
+      card.classList.toggle('active', n > 0);
+    });
+    var cups = totalCups();
+    var method = currentMethod();
+    $('barCount').textContent = cups ? '共 ' + cups + ' 杯' + (method === 'seven' ? '（運費另計）' : '') : '尚未選擇';
+    $('barTotal').textContent = money(cups * C.price);
+    $('submitBtn').disabled = cups === 0;
+
+    $('storeField').classList.toggle('show', method === 'seven');
+    var needPay = method !== 'seven';
+    $('last5Star').classList.toggle('hidden', !needPay);
+    $('last5Hint').textContent = method === 'seven'
+      ? '店到店運費確認後再匯款即可，已匯款可先填。'
+      : (cups ? '請匯款 ' + money(cups * C.price) + ' 後填寫帳號後五碼。' : '');
+  }
+
+  function showError(msg) {
+    var el = $('error');
+    el.textContent = msg;
+    el.classList.add('show');
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  // ---- 送出 ----
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    $('error').classList.remove('show');
+
+    var fd = new FormData(form);
+    var data = {
+      name: (fd.get('name') || '').trim(),
+      phone: (fd.get('phone') || '').replace(/[\s-]/g, ''),
+      ig: (fd.get('ig') || '').trim().replace(/^@/, ''),
+      method: currentMethod(),
+      store: (fd.get('store') || '').trim(),
+      last5: (fd.get('last5') || '').trim(),
+      note: (fd.get('note') || '').trim(),
+      quantities: qty
+    };
+
+    if (!totalCups()) return showError('請至少選擇一杯');
+    if (!data.name) return showError('請填寫姓名');
+    if (!/^09\d{8}$/.test(data.phone)) return showError('手機號碼請輸入 09 開頭共 10 碼');
+    if (!data.ig) return showError('請填寫 IG 帳號，方便我們聯絡你');
+    if (!data.method) return showError('請選擇取貨方式');
+    if (data.method === 'seven' && !data.store) return showError('請填寫 7-11 門市名稱或店號');
+    if (data.last5 && !/^\d{5}$/.test(data.last5)) return showError('匯款後五碼請輸入 5 碼數字');
+    if (data.method === 'meetup' && !data.last5) return showError('面交自取請先匯款並填寫匯款後五碼');
+
+    var btn = $('submitBtn');
+    btn.disabled = true;
+    btn.textContent = '送出中…';
+
+    sendOrder(data).then(function (res) {
+      if (!res || !res.success) throw new Error((res && res.message) || '送出失敗，請稍後再試');
+      showDone(res, data);
+    }).catch(function (err) {
+      btn.disabled = false;
+      btn.textContent = '送出訂單';
+      showError((err && err.message && err.message !== 'Failed to fetch')
+        ? err.message
+        : '網路連線失敗，請稍後再試，或直接私訊 IG ＠' + C.ig);
+    });
+  });
+
+  function sendOrder(data) {
+    if (!APPS_SCRIPT_URL) {
+      // 預覽模式：假裝送出成功
+      var cups = totalCups();
+      return new Promise(function (resolve) {
+        setTimeout(function () {
+          resolve({ success: true, orderNo: 'C0000（預覽）', totalCups: cups, amount: cups * C.price, method: data.method, hasPaid: !!data.last5 });
+        }, 500);
+      });
+    }
+    // 用 text/plain 送 JSON，瀏覽器才不會先發跨網域預檢（Apps Script 不支援）
+    return fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(data)
+    }).then(function (r) { return r.json(); });
+  }
+
+  function showDone(res, data) {
+    var rows = C.items.filter(function (it) { return qty[it.id] > 0; }).map(function (it) {
+      return '<div class="row"><span>' + esc(it.name) + ' × ' + qty[it.id] + '</span><span>' + money(qty[it.id] * C.price) + '</span></div>';
+    }).join('');
+    var methodName = (C.pickupMethods.find(function (m) { return m.id === res.method; }) || {}).name || '';
+    var payText = res.hasPaid
+      ? '已填寫匯款後五碼，我們對帳後會通知你'
+      : '運費確認後請匯款至 ' + C.bank.bankName + '（' + C.bank.bankCode + '）' + C.bank.account;
+
+    $('summary').innerHTML =
+      '<div class="row"><span>訂單編號</span><b>' + esc(res.orderNo) + '</b></div>' +
+      rows +
+      '<div class="row"><span>取貨方式</span><span>' + esc(methodName) + (res.method === 'seven' ? '（' + esc(data.store) + '）' : '') + '</span></div>' +
+      '<div class="row total"><span>金額' + (res.method === 'seven' ? '（不含運）' : '') + '</span><b>' + money(res.amount) + '</b></div>' +
+      '<div class="hint" style="margin-top:12px">' + esc(payText) + '</div>';
+
+    form.classList.add('hidden');
+    $('bar').classList.add('hidden');
+    document.body.style.paddingBottom = '0';
+    $('doneScreen').classList.add('show');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  refresh();
+})();
+</script>
+</body>
+</html>
