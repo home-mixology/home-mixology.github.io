@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>H.O.M.E.｜House Of Mixology Experience</title>
-<meta name="description" content="西西里之吻、朱顏茶語、梨與煙。每包裝 2 小包，NT$480，附贈 2 份裝飾物。台中面交或 7-11 店到店。">
+<meta name="description" content="西西里之吻、朱顏茶語、梨與煙。每包裝 2 小袋，NT$480，附贈 2 份裝飾物。台中面交或 7-11 店到店。">
 <meta property="og:title" content="H.O.M.E.｜House Of Mixology Experience">
-<meta property="og:description" content="西西里之吻、朱顏茶語、梨與煙。每包裝 NT$480，附贈 2 份裝飾物。">
+<meta property="og:description" content="西西里之吻、朱顏茶語、梨與煙。每包裝 NT$480，將調酒藝術體驗帶回家。">
 <meta name="theme-color" content="#F3ECE0">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥃</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -59,6 +59,10 @@
   }
   .tagline { color: var(--accent-deep); }
   .tagline::before, .tagline::after { content: ''; flex: 1; height: 1px; background: var(--accent); }
+  .motto { margin: 20px auto 0; max-width: 400px; }
+  .motto .means { color: var(--ink-soft); font-size: 13px; letter-spacing: .4em; padding-left: .4em; }
+  .motto .key { font-size: clamp(19px, 5.6vw, 24px); font-weight: 700; letter-spacing: .14em; margin: 4px 0 14px; color: var(--ink); }
+  .motto .desc { color: var(--ink-soft); font-size: 15px; letter-spacing: .06em; line-height: 1.9; margin: 0; }
   .intro { color: var(--ink-soft); font-size: 15px; margin: 22px auto 0; max-width: 400px; }
 
   /* ---- 酒單 ---- */
@@ -293,7 +297,7 @@
 
   var CONFIG = {
     price: 480, // 每包裝價格（要和 Code.gs 的 PRICE_PER_PACK 一致）
-    intro: '每包裝有 2 小包，每小包等同一杯量，\n附贈 2 份裝飾物，在家也能喝到一杯好酒。\n\n填好下方表單即完成預訂，收到訂單後會依你留的 IG 或 LINE 通知你 🥃',
+    intro: '填好下方表單即完成預訂，收到訂單後會依你留的 IG 或 LINE 通知你 🥃',
     closedMessage: '本次預購已結束，感謝大家的支持 🥃\n下次開放會在 IG 公告，歡迎追蹤！',
     // id 要和 Code.gs 的 ITEMS 一致；img 是酒杯圖片
     items: [
@@ -316,6 +320,11 @@
   <header class="hero">
     <h1>H.O.M.E.</h1>
     <div class="tagline">House Of Mixology Experience</div>
+    <div class="motto">
+      <div class="means">意味著</div>
+      <div class="key">將調酒藝術體驗帶回家</div>
+      <p class="desc">讓真正懂酒的人　輕鬆在家<br>就可以品嚐到現代調酒藝術的體驗</p>
+    </div>
     <p class="intro" id="intro"></p>
   </header>
 
@@ -324,9 +333,9 @@
     <div class="menu" id="menu"></div>
 
     <div class="pack">
-      <div class="l">每包裝有 <b>2</b> 小包<br>每小包等同一杯量</div>
+      <div class="l">每種口味一個包裝<br>有 <b>2</b> 小袋<br>每小袋為一杯量</div>
       <div class="bar-v"></div>
-      <div class="r">每包裝 <b id="packPrice">$480</b> 元<small>— 附贈 2 份裝飾物 —</small></div>
+      <div class="r">每包裝 <b id="packPrice">$480</b> 元<small>— 另附贈 2 份裝飾物 —</small></div>
     </div>
 
     <h2 class="section-title">訂購資料</h2>
@@ -446,7 +455,7 @@
   [$('igBtn'), $('igBtn2')].forEach(function (a) { a.href = igUrl; a.textContent = 'IG ＠' + C.ig; });
 
   $('infoList').innerHTML = [
-    '每包裝 ' + money(C.price) + '，內含 2 小包（每小包等同一杯量），附贈 2 份裝飾物。',
+    '每包裝 ' + money(C.price) + '，每種口味一個包裝有 2 小袋（每小袋為一杯量），另附贈 2 份裝飾物。',
     '台中面交：地點與時間透過 IG 或 LINE 私訊預約。',
     '7-11 店到店：運費另計，確認運費後再一併匯款即可。',
     '匯款後五碼可以不填，轉帳後私訊通知我們也可以。',
